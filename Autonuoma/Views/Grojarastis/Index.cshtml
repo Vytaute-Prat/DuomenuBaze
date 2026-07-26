@@ -1,0 +1,62 @@
+@* Modelis čia SKIRIASI nuo CE/D formų - tai IEnumerable (sąrašas), o ne vienas objektas.
+   GrojarastisL - atskira "List" modelio klasė, supaprastinta tik sąrašo rodymui *@
+@model IEnumerable<Org.Ktu.Isk.P175B602.Autonuoma.Models.Grojarastis.GrojarastisL>
+
+@{ ViewData["title"] = "Grojaraščiai (F2)"; }
+
+@* ===== VIRŠUTINĖ ANTRAŠTĖ ===== *@
+<div class="main-content-header">
+    <span class="title">@ViewData["title"]</span>
+    <span class="actions">
+        @* Mygtukas nukreipia į Create action'ą - naujo grojaraščio kūrimo formą *@
+        <a href="@Url.Action("Create")" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Sukurti naują grojaraštį
+        </a>
+    </span>
+</div>
+
+@* ===== SĄRAŠO LENTELĖ ===== *@
+<div class="main-content-lst">
+    <table class="entity-list">
+        <thead>
+            <tr>
+                @* DisplayNameFor ant IEnumerable modelio - MVC automatiškai supranta,
+                   kad reikia imti lauko pavadinimą iš vieno elemento, ne viso sąrašo *@
+                <th>@Html.DisplayNameFor(m => m.Id)</th>
+                <th>@Html.DisplayNameFor(m => m.Pavadinimas)</th>
+                <th>@Html.DisplayNameFor(m => m.Data)</th>
+                <th>@Html.DisplayNameFor(m => m.Vartotojas)</th>
+                <th>@Html.DisplayNameFor(m => m.DainuSkaicius)</th>
+                @* Tuščias stulpelis veiksmų mygtukams (Redaguoti / Šalinti) *@
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @* Einame per kiekvieną grojaraštį sąraše su foreach *@
+            @* Skirtumas nuo CE formos: čia foreach (tik rodymas), ten for su indeksu (redagavimas) *@
+            @foreach (var item in Model) {
+            <tr>
+                @* DisplayFor rodo reikšmę kaip tekstą - ne laukelį, tik skaitymui *@
+                <td>@Html.DisplayFor(m => item.Id)</td>
+                <td>@Html.DisplayFor(m => item.Pavadinimas)</td>
+                <td>@Html.DisplayFor(m => item.Data)</td>
+                <td>@Html.DisplayFor(m => item.Vartotojas)</td>
+                <td>@Html.DisplayFor(m => item.DainuSkaicius)</td>
+
+                @* Veiksmų stulpelis - kiekviena eilutė turi savo mygtukus su to įrašo Id *@
+                <td>
+                    @* Nukreipia į Edit action'ą, perduoda konkretaus įrašo Id *@
+                    <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-pen-to-square"></i> Redaguoti
+                    </a>
+
+                    @* Nukreipia į Delete action'ą, perduoda konkretaus įrašo Id *@
+                    <a href="@Url.Action("Delete", new { id = item.Id })" class="btn btn-danger btn-sm">
+                        <i class="fa-solid fa-trash"></i> Šalinti
+                    </a>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,54 @@
+@* Modelis – Dainų sąrašas (IEnumerable leidžia iteruoti per visus įrašus) *@
+@model IEnumerable<Org.Ktu.Isk.P175B602.Autonuoma.Models.Daina>
+
+@* Puslapio pavadinimas, kurį naudoja pagrindinis layout'as *@
+@{ ViewData["title"] = "Atlikejai"; }
+
+@* Viršutinė juosta su puslapio pavadinimu ir mygtuku naujai dainai kurti *@
+<div class="main-content-header">
+	<span class="title">@ViewData["title"]</span>
+	<span class="actions">
+		@* Url.Action("Create") sugeneruoja nuorodą į Create action'ą to paties kontrolerio *@
+		<a href="@Url.Action("Create")" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Sukurti naują</a>
+	</span>
+</div>
+
+@* Pagrindinis turinys – lentelė su visomis dainomis *@
+<div class="main-content-lst">
+	<table class="entity-list">
+		<thead>
+			<tr>
+				@* DisplayNameFor nuskaito stulpelio pavadinimą iš modelio anotacijų (pvz., [Display(Name = "...")]) *@
+				<th>@Html.DisplayNameFor(model => model.Id)</th>
+				<th>@Html.DisplayNameFor(model => model.IšleidimoData)</th>
+				<th>@Html.DisplayNameFor(model => model.Trukme)</th>
+				<th>@Html.DisplayNameFor(model => model.DainosTekstas)</th>
+				<th>@Html.DisplayNameFor(model => model.AtlikejasVardas)</th>
+				<th>@Html.DisplayNameFor(model => model.AlbumasPavadinimas)</th>
+				<th>@Html.DisplayNameFor(model => model.EksplicinisTurinys)</th>
+				<th></th>@* Tuščias stulpelis veiksmų mygtukams *@
+			</tr>
+		</thead>
+		<tbody>
+			@* Iteruojame per kiekvieną dainą ir generuojame lentelės eilutę *@
+			@foreach (var item in Model) {
+			<tr>
+				@* DisplayFor atvaizduoja lauko reikšmę pagal modelio tipą ir anotacijas *@
+				<td>@Html.DisplayFor(model => item.Id)</td>
+				<td>@Html.DisplayFor(model => item.IšleidimoData)</td>
+				<td>@Html.DisplayFor(model => item.Trukme)</td>
+				<td>@Html.DisplayFor(model => item.DainosTekstas)</td>
+				<td>@Html.DisplayFor(model => item.AtlikejasVardas)</td>
+				<td>@Html.DisplayFor(model => item.AlbumasPavadinimas)</td>
+				<td>@Html.DisplayFor(model => item.EksplicinisTurinys)</td>
+
+				<td>
+					@* Url.Action("Edit", new { id = item.Id }) sugeneruoja nuorodą su konkretaus įrašo ID *@
+					<a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-primary"><i class="fa-solid fa-pen-to-square"></i> Redaguoti</a>
+					<a href="@Url.Action("Delete", new { id = item.Id })" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Šalinti</a>
+				</td>
+			</tr>
+			}
+		</tbody>
+	</table>
+</div>

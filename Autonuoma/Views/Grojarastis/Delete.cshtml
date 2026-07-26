@@ -1,0 +1,79 @@
+@* Nurodome modelį - tas pats GrojarastisCE kaip kūrimo/redagavimo formoje *@
+@model Org.Ktu.Isk.P175B602.Autonuoma.Models.Grojarastis.GrojarastisCE
+
+@* Puslapio pavadinimas *@
+@{ ViewData["title"] = "Grojaraščio šalinimas (F2)"; }
+
+@* ===== VIRŠUTINĖ ANTRAŠTĖ ===== *@
+<div class="main-content-header">
+    <span class="title">@ViewData["title"]</span>
+    <span class="actions">
+        @* Mygtukas grįžti atgal į sąrašą neatlikus jokio veiksmo *@
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-angles-left"></i> Atgal į sarašą
+        </a>
+    </span>
+</div>
+
+@* ===== PAGRINDINĖ FORMA ===== *@
+<div class="main-content-ced">
+@using( Html.BeginForm(FormMethod.Post, new { @class="entity-d" }) )
+{
+    @* Apsauga nuo CSRF atakų *@
+    @Html.AntiForgeryToken()
+
+    <fieldset>
+        @* Patvirtinimo klausimas vartotojui *@
+        <legend class="confirm-msg">Ar tikrai norite šalinti šį grojaraštį?</legend>
+
+        @* Rodome grojaraščio duomenis tik skaitymui (ne laukeliai, o tekstas)
+           dl = aprašomasis sąrašas, dt = pavadinimas, dd = reikšmė *@
+        <dl>
+            @* DisplayNameFor - rodo lauko etiketę iš modelio (pvz., "Id") *@
+            @* DisplayFor - rodo lauko reikšmę kaip paprastą tekstą *@
+            <dt>@Html.DisplayNameFor(m => m.Grojarastis.Id)</dt>
+            <dd>@Html.DisplayFor(m => m.Grojarastis.Id)</dd>
+
+            <dt>@Html.DisplayNameFor(m => m.Grojarastis.Pavadinimas)</dt>
+            <dd>@Html.DisplayFor(m => m.Grojarastis.Pavadinimas)</dd>
+
+            <dt>@Html.DisplayNameFor(m => m.Grojarastis.Sukurimo_Data)</dt>
+            @* Datą formatuojame rankiniu būdu, nes DisplayFor nenurodo formato *@
+            <dd>@String.Format("{0:yyyy-MM-dd}", Model.Grojarastis.Sukurimo_Data)</dd>
+        </dl>
+
+        @* Tikriname, ar serveris nustatė draudimą trinti šį įrašą *@
+        @if( ViewData["deletionNotPermitted"] != null )
+        {
+            @* Jei draudimas yra - rodome klaidos pranešimą, trynimo mygtuko NĖRA *@
+            <div class="fail-msg">
+                <i class="fa-solid fa-circle-exclamation"></i> Šio grojaraščio pašalinti negalima, 
+                nes jis neatitinka trynimo taisyklių (pvz., yra pažymėtas kaip sisteminis).
+            </div>
+        }
+        else
+        {
+            @* Jei draudimo nėra - rodome trynimo mygtuką *@
+            <div class="buttons">
+                @* formaction nukreipia į DeleteConfirm action'ą su grojaraščio ID
+                   t.y. paspaudus mygtuką, iškviečiamas DeleteConfirm metodas kontroleryje *@
+                <button
+                    formaction="@Url.Action("DeleteConfirm", new {id = Model.Grojarastis.Id})"
+                    class="btn btn-danger"
+                    style="white-space: nowrap;"
+                ><i class="fa-solid fa-trash"></i> Šalinti</button>
+            </div>
+        }
+    </fieldset>
+}
+</div>
+
+@* ===== APATINĖ JUOSTA ===== *@
+<div class="main-content-footer">
+    <span class="title"></span>
+    <span class="actions">
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-angles-left"></i> Atgal į sarašą
+        </a>
+    </span>
+</div>

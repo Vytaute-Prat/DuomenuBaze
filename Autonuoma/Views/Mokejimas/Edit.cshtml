@@ -1,0 +1,55 @@
+@* Modelis - vienas mokėjimo objektas *@
+@model Org.Ktu.Isk.P175B602.Autonuoma.Models.Mokejimas
+
+@{ ViewData["title"] = "Markės redagavimas"; }
+
+@* Viršutinė antraštė su grįžimo mygtuku *@
+<div class="main-content-header">
+    <span class="title">@ViewData["title"]</span>
+    <span class="actions">
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-angles-left"></i> Atgal į sarašą
+        </a>
+    </span>
+</div>
+
+@* Forma su POST metodu *@
+<div class="main-content-ced">
+@using( Html.BeginForm(FormMethod.Post, new { @class="entity-ce" }) )
+{
+    @* Apsauga nuo CSRF atakų *@
+    @Html.AntiForgeryToken()
+
+    @* Bendras klaidų blokas viršuje *@
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @* Paslėptas Id laukas - būtinas redagavimui, kad serveris žinotų kurį įrašą atnaujinti.
+       Nenaudojant HiddenFor, Id reikšmė būtų prarasta siunčiant formą *@
+    @Html.HiddenFor(m => m.Id)
+
+    <fieldset>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Pavadinimas)
+            @Html.EditorFor(m => m.Pavadinimas)
+            @Html.ValidationMessageFor(m => m.Pavadinimas, "")
+        </div>
+    </fieldset>
+
+    @* Išsaugojimo mygtukas dešinėje *@
+    <div class="container-fluid d-flex d-row justify-content-end">
+        <button name="save" value="1" class="btn btn-success">
+            <i class="fa-solid fa-floppy-disk"></i> Išsaugoti
+        </button>
+    </div>
+}
+</div>
+
+@* Apatinė juosta su grįžimo mygtuku *@
+<div class="main-content-footer">
+    <span class="title"></span>
+    <span class="actions">
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-angles-left"></i> Atgal į sarašą
+        </a>
+    </span>
+</div>

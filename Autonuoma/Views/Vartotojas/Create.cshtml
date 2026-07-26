@@ -1,0 +1,104 @@
+@* Modelis - vienas vartotojo objektas *@
+@model Org.Ktu.Isk.P175B602.Autonuoma.Models.Vartotojas
+
+@{ ViewData["title"] = "Vartotojo sukūrimas"; }
+
+@* Viršutinė antraštė su grįžimo mygtuku *@
+<div class="main-content-header">
+    <span class="title">@ViewData["title"]</span>
+    <span class="actions">
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-angles-left"></i> Atgal į sarašą
+        </a>
+    </span>
+</div>
+
+<div class="main-content-ced">
+@using( Html.BeginForm(FormMethod.Post, new { @class="entity-ce" }) )
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <fieldset>
+        @* Standartiniai tekstiniai laukai *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Id)
+            @Html.EditorFor(m => m.Id)
+            @Html.ValidationMessageFor(m => m.Id, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.vardasPavarde)
+            @Html.EditorFor(m => m.vardasPavarde)
+            @Html.ValidationMessageFor(m => m.vardasPavarde, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Slapyvardis)
+            @Html.EditorFor(m => m.Slapyvardis)
+            @Html.ValidationMessageFor(m => m.Slapyvardis, "")
+        </div>
+
+        @* Datos laukai su formato nurodymu ir kalendoriumi *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.GimimoData)
+            @Html.TextBoxFor(m => m.GimimoData, "{0:yyyy-MM-dd}", new { @class = "form-control date-picker" })
+            @Html.ValidationMessageFor(m => m.GimimoData, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Telefonas)
+            @Html.EditorFor(m => m.Telefonas)
+            @Html.ValidationMessageFor(m => m.Telefonas, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Epastas)
+            @Html.EditorFor(m => m.Epastas)
+            @Html.ValidationMessageFor(m => m.Epastas, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Salis)
+            @Html.EditorFor(m => m.Salis)
+            @Html.ValidationMessageFor(m => m.Salis, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Slaptazodis)
+            @Html.EditorFor(m => m.Slaptazodis)
+            @Html.ValidationMessageFor(m => m.Slaptazodis, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.SukurimoData)
+            @Html.TextBoxFor(m => m.SukurimoData, "{0:yyyy-MM-dd}", new { @class = "form-control date-picker" })
+            @Html.ValidationMessageFor(m => m.SukurimoData, "")
+        </div>
+
+        @* CheckBoxFor - generuoja varnelę (true/false), naudojama boolean tipo laukams *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.PaskyrosBusena)
+            @Html.CheckBoxFor(m => m.PaskyrosBusena)
+            @Html.ValidationMessageFor(m => m.PaskyrosBusena, "")
+        </div>
+    </fieldset>
+
+    @* Išsaugojimo mygtukas dešinėje *@
+    <div class="container-fluid d-flex d-row justify-content-end">
+        <button name="save" value="1" class="btn btn-success">
+            <i class="fa-solid fa-floppy-disk"></i> Išsaugoti
+        </button>
+    </div>
+}
+</div>
+
+@* Apatinė juosta su grįžimo mygtuku *@
+<div class="main-content-footer">
+    <span class="title"></span>
+    <span class="actions">
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-angles-left"></i> Atgal į sarašą
+        </a>
+    </span>
+</div>

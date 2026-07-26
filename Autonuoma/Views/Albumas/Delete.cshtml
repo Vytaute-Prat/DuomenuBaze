@@ -1,0 +1,93 @@
+@model Org.Ktu.Isk.P175B602.Autonuoma.Models.Albumas
+
+@* Puslapio pavadinimas, naudojamas pagrindiniame išdėstyme (layout) *@
+@{ ViewData["title"] = "Albumo šalinimas"; }
+
+@* Turinio antraštė su grįžimo mygtuku *@
+<div class="main-content-header">
+	<span class="title">@ViewData["title"]</span>
+	<span class="actions">
+		<a 
+			href="@Url.Action("Index")" 
+			class="btn btn-outline-primary btn-sm"
+		>
+			<i class="fa-solid fa-angles-left"></i> Atgal į sąrašą
+		</a>
+	</span>
+</div>
+
+@* Pagrindinis turinio blokas su šalinimo patvirtinimo forma *@
+<div class="main-content-ced">
+@* Html.BeginForm generuoja <form> žymą su POST metodu ir entity-d CSS klase *@
+@using( Html.BeginForm(FormMethod.Post, new { @class="entity-d" }) )
+{
+	@* Apsaugos žetonas nuo CSRF atakų – būtinas kiekvienoje POST formoje *@
+	@Html.AntiForgeryToken()
+
+	<fieldset>
+		@* Patvirtinimo pranešimas vartotojui prieš šalinimą *@
+		<legend class="confirm-msg">Ar tikrai norite šalinti šį albumą?</legend>
+
+		@* Tik skaitomų albumo laukų peržiūra prieš šalinimą *@
+		<dl>
+			<dt>@Html.DisplayNameFor(m => m.Id)</dt>
+			<dd>@Html.DisplayFor(m => m.Id)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.Pavadinimas)</dt>
+			<dd>@Html.DisplayFor(m => m.Pavadinimas)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.IšleidimoData)</dt>
+			<dd>@Html.DisplayFor(m => m.IšleidimoData)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.Nuotrauka)</dt>
+			<dd>@Html.DisplayFor(m => m.Nuotrauka)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.Trukme)</dt>
+			<dd>@Html.DisplayFor(m => m.Trukme)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.AtlikejasId)</dt>
+			<dd>@Html.DisplayFor(m => m.AtlikejasId)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.Zanras)</dt>
+			<dd>@Html.DisplayFor(m => m.Zanras)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.DainuSkaicius)</dt>
+			<dd>@Html.DisplayFor(m => m.DainuSkaicius)</dd>
+		</dl>
+
+		@* Jei kontroleris nustatė deletionNotPermitted – rodomas klaidos pranešimas.
+		   Tai nutinka, kai albumą draudžia trinti susijusios esybės (pvz., dainos). *@
+		@if( ViewData["deletionNotPermitted"] != null )
+		{
+			<div class="fail-msg">
+				<i class="fa-solid fa-circle-exclamation"></i> Šio albumo pašalinti negalima, nes 
+				jis turi ryšių į priklausomas esybes.
+			</div>
+		}
+		else
+		{
+			@* Šalinimo mygtukas – siunčia POST užklausą į DeleteConfirm veiksmą su albumo ID *@
+			<div class="buttons">
+				<button
+					formaction="@Url.Action("DeleteConfirm", new {id = Model.Id})"
+					class="btn btn-danger"
+					style="white-space: nowrap;"
+				><i class="fa-solid fa-trash"></i> Šalinti</button>
+			</div>
+		}
+	</fieldset>
+}
+</div>
+
+@* Apatinė turinio juosta su grįžimo mygtuku *@
+<div class="main-content-footer">
+	<span class="title"></span>
+	<span class="actions">
+		<a 
+			href="@Url.Action("Index")" 
+			class="btn btn-outline-primary btn-sm"
+		>
+			<i class="fa-solid fa-angles-left"></i> Atgal į sąrašą
+		</a>
+	</span>
+</div>

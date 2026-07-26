@@ -1,0 +1,109 @@
+@model Org.Ktu.Isk.P175B602.Autonuoma.Models.Albumas
+
+@* Puslapio pavadinimas, naudojamas pagrindiniame išdėstyme (layout) *@
+@{ ViewData["title"] = "Albumo redagavimas"; }
+
+@* Turinio antraštė su grįžimo mygtuku *@
+<div class="main-content-header">
+	<span class="title">@ViewData["title"]</span>
+	<span class="actions">
+		<a 
+			href="@Url.Action("Index")" 
+			class="btn btn-outline-primary btn-sm"
+		>
+			<i class="fa-solid fa-angles-left"></i> Atgal į sąrašą
+		</a>
+	</span>
+</div>
+
+@* Pagrindinis turinio blokas su redagavimo forma *@
+<div class="main-content-ced">
+@* Html.BeginForm generuoja <form> žymą su POST metodu ir entity-ce CSS klase *@
+@using( Html.BeginForm(FormMethod.Post, new { @class="entity-ce" }) )
+{
+	@* Apsaugos žetonas nuo CSRF atakų – būtinas kiekvienoje POST formoje *@
+	@Html.AntiForgeryToken()
+
+	@* Rodo visų laukų validacijos klaidas viename bloke (išskyrus laukų lygio žinutes) *@
+	@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+	<fieldset>
+		@* ID laukas – rodomas kaip tik skaitomas (readonly), kad vartotojas negalėtų jo keisti.
+		   Reikalingas formai, kad kontroleris žinotų, kurį įrašą atnaujinti. *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.Id)
+			@Html.EditorFor(m => m.Id, new { htmlAttributes = new { @readonly = "readonly" } })
+			@Html.ValidationMessageFor(m => m.Id, "")
+		</div>
+
+		@* Albumo pavadinimo redagavimo laukas *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.Pavadinimas)
+			@Html.EditorFor(m => m.Pavadinimas)
+			@Html.ValidationMessageFor(m => m.Pavadinimas, "")
+		</div>
+
+		@* Išleidimo datos laukas – naudoja TextBoxFor su yyyy-MM-dd formatu ir date-picker klase *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.IšleidimoData)
+			@Html.TextBoxFor(m => m.IšleidimoData, "{0:yyyy-MM-dd}", new { @class = "form-control date-picker" })
+			@Html.ValidationMessageFor(m => m.IšleidimoData, "")
+		</div>
+
+		@* Albumo bendros trukmės redagavimo laukas (sekundėmis) *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.Trukme)
+			@Html.EditorFor(m => m.Trukme)
+			@Html.ValidationMessageFor(m => m.Trukme, "")
+		</div>
+
+		@* Dainų skaičiaus redagavimo laukas *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.DainuSkaicius)
+			@Html.EditorFor(m => m.DainuSkaicius)
+			@Html.ValidationMessageFor(m => m.DainuSkaicius, "")
+		</div>
+
+		@* Viršelio nuotraukos URL arba failo kelio redagavimo laukas *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.Nuotrauka)
+			@Html.EditorFor(m => m.Nuotrauka)
+			@Html.ValidationMessageFor(m => m.Nuotrauka, "")
+		</div>
+
+		@* Atlikėjo pasirinkimas iš išskleidžiamojo sąrašo.
+		   Sąrašas perduodamas per ViewBag.Atlikejai iš kontrolerio.
+		   Pirmasis variantas "--- Pasirinkite atlikėją ---" verčia vartotoją aktyviai pasirinkti. *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.AtlikejasId)
+			@Html.DropDownListFor(m => m.AtlikejasId, (IEnumerable<SelectListItem>)ViewBag.Atlikejai, "--- Pasirinkite atlikėją ---", new { @class = "form-control" })
+			@Html.ValidationMessageFor(m => m.AtlikejasId, "")
+		</div>
+
+		@* Muzikos žanro redagavimo laukas *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.Zanras)
+			@Html.EditorFor(m => m.Zanras)
+			@Html.ValidationMessageFor(m => m.Zanras, "")
+		</div>
+	</fieldset>
+
+	@* Išsaugojimo mygtukas – value="1" leidžia kontroleryje patikrinti, ar forma buvo pateikta *@
+	<div class="container-fluid d-flex d-row justify-content-end">
+		<button name="save" value="1" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> Išsaugoti</button>
+	</div>
+}
+</div>
+
+@* Apatinė turinio juosta su grįžimo mygtuku *@
+<div class="main-content-footer">
+	<span class="title"></span>
+	<span class="actions">
+		<a 
+			href="@Url.Action("Index")" 
+			class="btn btn-outline-primary btn-sm"
+		>
+			<i class="fa-solid fa-angles-left"></i> Atgal į sąrašą
+		</a>
+	</span>
+</div>

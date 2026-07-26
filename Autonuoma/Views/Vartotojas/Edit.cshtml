@@ -1,0 +1,99 @@
+@model Org.Ktu.Isk.P175B602.Autonuoma.Models.Vartotojas
+
+@{ ViewData["title"] = "Kliento redagavimas"; }
+
+<div class="main-content-header">
+    <span class="title">@ViewData["title"]</span>
+    <span class="actions">
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-angles-left"></i> Atgal į sarašą
+        </a>
+    </span>
+</div>
+
+<div class="main-content-ced">
+@using( Html.BeginForm(FormMethod.Post, new { @class="entity-ce" }) )
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <fieldset>
+        @* Id laukas readonly - redaguojant Id keisti negalima, bet reikšmė siunčiama į serverį *@
+        @* Skirtumas nuo kūrimo: ten Id buvo įvedamas laisvai, čia užrakinta *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Id)
+            @Html.EditorFor(m => m.Id, new { htmlAttributes = new { @readonly = "readonly" } })
+            @Html.ValidationMessageFor(m => m.Id, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.vardasPavarde)
+            @Html.EditorFor(m => m.vardasPavarde)
+            @Html.ValidationMessageFor(m => m.vardasPavarde, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Slapyvardis)
+            @Html.EditorFor(m => m.Slapyvardis)
+            @Html.ValidationMessageFor(m => m.Slapyvardis, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.GimimoData)
+            @Html.TextBoxFor(m => m.GimimoData, "{0:yyyy-MM-dd}", new { @class = "date-picker" })
+            @Html.ValidationMessageFor(m => m.GimimoData, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Telefonas)
+            @Html.EditorFor(m => m.Telefonas)
+            @Html.ValidationMessageFor(m => m.Telefonas, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Epastas)
+            @Html.EditorFor(m => m.Epastas)
+            @Html.ValidationMessageFor(m => m.Epastas, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Salis)
+            @Html.EditorFor(m => m.Salis)
+            @Html.ValidationMessageFor(m => m.Salis, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Slaptazodis)
+            @Html.EditorFor(m => m.Slaptazodis)
+            @Html.ValidationMessageFor(m => m.Slaptazodis, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.PaskyrosBusena)
+            @Html.EditorFor(m => m.PaskyrosBusena)
+            @Html.ValidationMessageFor(m => m.PaskyrosBusena, "")
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.SukurimoData)
+            @Html.TextBoxFor(m => m.SukurimoData, "{0:yyyy-MM-dd}", new { @class = "date-picker" })
+            @Html.ValidationMessageFor(m => m.SukurimoData, "")
+        </div>
+    </fieldset>
+
+    <div class="container-fluid d-flex d-row justify-content-end">
+        <button name="save" value="1" class="btn btn-success">
+            <i class="fa-solid fa-floppy-disk"></i> Išsaugoti
+        </button>
+    </div>
+}
+</div>
+
+<div class="main-content-footer">
+    <span class="title"></span>
+    <span class="actions">
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-angles-left"></i> Atgal į sarašą
+        </a>
+    </span>
+</div>

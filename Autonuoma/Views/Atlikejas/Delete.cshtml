@@ -1,0 +1,93 @@
+@model Org.Ktu.Isk.P175B602.Autonuoma.Models.Atlikejas
+
+@* Puslapio pavadinimas, naudojamas pagrindiniame išdėstyme (layout) *@
+@{ ViewData["title"] = "Atlikėjo šalinimas"; }
+
+@* Turinio antraštė su grįžimo mygtuku *@
+<div class="main-content-header">
+	<span class="title">@ViewData["title"]</span>
+	<span class="actions">
+		<a 
+			href="@Url.Action("Index")" 
+			class="btn btn-outline-primary btn-sm"
+		>
+			<i class="fa-solid fa-angles-left"></i> Atgal į sąrašą
+		</a>
+	</span>
+</div>
+
+@* Pagrindinis turinio blokas su šalinimo patvirtinimo forma *@
+<div class="main-content-ced">
+@* Html.BeginForm generuoja <form> žymą su POST metodu ir entity-d CSS klase *@
+@using( Html.BeginForm(FormMethod.Post, new { @class="entity-d" }) )
+{
+	@* Apsaugos žetonas nuo CSRF atakų – būtinas kiekvienoje POST formoje *@
+	@Html.AntiForgeryToken()
+
+	<fieldset>
+		@* Patvirtinimo pranešimas vartotojui prieš šalinimą *@
+		<legend class="confirm-msg">Ar tikrai norite šalinti šį atlikėją?</legend>
+
+		@* Tik skaitomų atlikėjo laukų peržiūra prieš šalinimą *@
+		<dl>
+			<dt>@Html.DisplayNameFor(m => m.Id)</dt>
+			<dd>@Html.DisplayFor(m => m.Id)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.vardasPavarde)</dt>
+			<dd>@Html.DisplayFor(m => m.vardasPavarde)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.SceninisVardas)</dt>
+			<dd>@Html.DisplayFor(m => m.SceninisVardas)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.Bio)</dt>
+			<dd>@Html.DisplayFor(m => m.Bio)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.Atliekamaszanras)</dt>
+			<dd>@Html.DisplayFor(m => m.Atliekamaszanras)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.ProfilioNuotrauka)</dt>
+			<dd>@Html.DisplayFor(m => m.ProfilioNuotrauka)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.SekejuSkaicius)</dt>
+			<dd>@Html.DisplayFor(m => m.SekejuSkaicius)</dd>
+
+			<dt>@Html.DisplayNameFor(m => m.Salis)</dt>
+			<dd>@Html.DisplayFor(m => m.Salis)</dd>
+		</dl>
+
+		@* Jei kontroleris nustatė deletionNotPermitted – rodomas klaidos pranešimas.
+		   Tai nutinka, kai atlikėją draudžia trinti susijusios esybės (pvz., albumai ar dainos). *@
+		@if( ViewData["deletionNotPermitted"] != null )
+		{
+			<div class="fail-msg">
+				<i class="fa-solid fa-circle-exclamation"></i> Šio atlikėjo pašalinti negalima, nes 
+				jis turi ryšių į priklausomas esybes.
+			</div>
+		}
+		else
+		{
+			@* Šalinimo mygtukas – siunčia POST užklausą į DeleteConfirm veiksmą su atlikėjo ID *@
+			<div class="buttons">
+				<button
+					formaction="@Url.Action("DeleteConfirm", new {id = Model.Id})"
+					class="btn btn-danger"
+					style="white-space: nowrap;"
+				><i class="fa-solid fa-trash"></i> Šalinti</button>
+			</div>
+		}
+	</fieldset>
+}
+</div>
+
+@* Apatinė turinio juosta su grįžimo mygtuku *@
+<div class="main-content-footer">
+	<span class="title"></span>
+	<span class="actions">
+		<a 
+			href="@Url.Action("Index")" 
+			class="btn btn-outline-primary btn-sm"
+		>
+			<i class="fa-solid fa-angles-left"></i> Atgal į sąrašą
+		</a>
+	</span>
+</div>

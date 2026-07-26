@@ -1,0 +1,209 @@
+@* Nurodome, kokį modelį naudoja šis View'as - GrojarastisCE klasę iš nurodyto namespace'o *@
+@model Org.Ktu.Isk.P175B602.Autonuoma.Models.Grojarastis.GrojarastisCE
+
+@* Nustatome puslapio pavadinimą, kurį galima naudoti Layout faile *@
+@{ ViewData["title"] = "Grojaraščio kūrimas (F2)"; }
+
+@* ===== VIRŠUTINĖ ANTRAŠTĖ ===== *@
+<div class="main-content-header">
+    @* Rodome puslapio pavadinimą *@
+    <span class="title">@ViewData["title"]</span>
+    <span class="actions">
+        @* Mygtukas grįžti atgal į sąrašo puslapį (Index action) *@
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-angles-left"></i> Atgal į sarašą
+        </a>
+    </span>
+</div>
+
+@* ===== PAGRINDINĖ FORMA ===== *@
+<div class="main-content-ced">
+
+@* Sukuriame HTML formą su POST metodu ir CSS klase "entity-ce" *@
+@using( Html.BeginForm(FormMethod.Post, new { @class="entity-ce" }) )
+{
+    @* Apsaugos žetonas nuo CSRF atakų (užtikrina, kad forma siunčiama iš mūsų puslapio) *@
+    @Html.AntiForgeryToken()
+
+    @* Bendras validacijos klaidų blokas viršuje (true = nerodo lauko pavadinimo, tik pranešimą) *@
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @* Paslėptas laukas su grojaraščio ID - reikalingas, kad serveris žinotų, kurį įrašą redaguojame *@
+    @Html.HiddenFor(m => m.Grojarastis.Id)
+
+    @* ----- PIRMASIS BLOKAS: pagrindinė informacija ----- *@
+    <fieldset>
+        <legend class="text-center">Grojaraščio informacija</legend>
+
+        @* Pavadinimo laukas *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Grojarastis.Pavadinimas)        @* Etiketė "Pavadinimas" *@
+            @Html.EditorFor(m => m.Grojarastis.Pavadinimas)       @* Įvesties laukelis *@
+            @Html.ValidationMessageFor(m => m.Grojarastis.Pavadinimas, "") @* Klaidos pranešimas po laukeliu *@
+        </div>
+
+        @* Vartotojo pasirinkimas iš išskleidžiamo sąrašo *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Grojarastis.Fk_Vartotojas)
+            @* DropDownList - rodo vartotojų sąrašą iš Model.Lists.Vartotojai *@
+            @* ViewData["none-chosen"] - tuščia pirmoji parinktis (pvz., "-- Pasirinkite --") *@
+            @Html.DropDownListFor(m => m.Grojarastis.Fk_Vartotojas, Model.Lists.Vartotojai, (string)ViewData["none-chosen"])
+            @Html.ValidationMessageFor(m => m.Grojarastis.Fk_Vartotojas, "")
+        </div>
+
+        @* Sukūrimo datos laukas su datos formato nurodymu ir kalendoriumi *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Grojarastis.Sukurimo_Data)
+            @* TextBoxFor su formatu "yyyy-MM-dd" (pvz. 2024-01-25) ir date-picker klase datų parinkikliui *@
+            @Html.TextBoxFor(m => m.Grojarastis.Sukurimo_Data, "{0:yyyy-MM-dd}", new { @class = "date-picker" })
+            @Html.ValidationMessageFor(m => m.Grojarastis.Sukurimo_Data, "")
+        </div>
+
+        @* Atnaujinimo datos laukas - tokia pati struktūra kaip sukūrimo datos *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Grojarastis.Atnaujinimo_Data)
+            @Html.TextBoxFor(m => m.Grojarastis.Atnaujinimo_Data, "{0:yyyy-MM-dd}", new { @class = "date-picker" })
+            @Html.ValidationMessageFor(m => m.Grojarastis.Atnaujinimo_Data, "")
+        </div>
+
+        @* Matomumo laukas (pvz. checkbox arba tekstas, priklauso nuo modelio tipo) *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Grojarastis.Matomumas)
+            @Html.EditorFor(m => m.Grojarastis.Matomumas)
+            @Html.ValidationMessageFor(m => m.Grojarastis.Matomumas, "")
+        </div>
+
+        @* Viršelio nuotraukos URL arba pavadinimo laukas *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Grojarastis.Virselio_nuotrauka)
+            @Html.EditorFor(m => m.Grojarastis.Virselio_nuotrauka)
+            @Html.ValidationMessageFor(m => m.Grojarastis.Virselio_nuotrauka, "")
+        </div>
+    </fieldset>
+
+    @* ----- ANTRASIS BLOKAS: papildoma informacija ----- *@
+    <fieldset>
+        <legend class="text-center">Papildoma informacija ir statistika</legend>
+
+        @* Trumpas aprašymas - TextArea, nes tekstas gali būti ilgesnis (3 eilutės aukščio) *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Grojarastis.Trumpas_aprasymas)
+            @Html.TextAreaFor(m => m.Grojarastis.Trumpas_aprasymas, new { @rows = 3 })
+            @Html.ValidationMessageFor(m => m.Grojarastis.Trumpas_aprasymas, "")
+        </div>
+
+        @* Sekėjų skaičiaus laukas *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Grojarastis.Sekeju_skaicius)
+            @Html.EditorFor(m => m.Grojarastis.Sekeju_skaicius)
+            @Html.ValidationMessageFor(m => m.Grojarastis.Sekeju_skaicius, "")
+        </div>
+
+        @* Bendros trukmės laukas *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Grojarastis.Bendra_trukme)
+            @Html.EditorFor(m => m.Grojarastis.Bendra_trukme)
+            @Html.ValidationMessageFor(m => m.Grojarastis.Bendra_trukme, "")
+        </div>
+
+        @* Dainų skaičius - readonly, nes skaičiuojamas automatiškai pagal pridėtas dainas *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Grojarastis.Dainu_skaicius)
+            @Html.TextBoxFor(m => m.Grojarastis.Dainu_skaicius, new { @readonly = "readonly", @class = "form-control" })
+            @* Čia nėra ValidationMessageFor, nes laukas neredaguojamas *@
+        </div>
+    </fieldset>
+
+    @* ----- TREČIASIS BLOKAS: dainų sąrašas ----- *@
+    <fieldset>
+        @* Antraštė su mygtuku "Pridėti dainą" - išdėstyta per flex į dvi puses *@
+        <div class="container-fluid d-flex d-row justify-content-between align-items-center">
+            <span></span>
+            <legend style="width: unset; margin-bottom: 0px;">Grojaraščio dainos</legend>
+
+            @* Mygtukas prideda naują tuščią eilutę į dainų sąrašą.
+               formnovalidate - nesukelia validacijos paspaudus.
+               formaction - siųsti į tą patį URL, bet su #listEnd, kad puslapis nuslinktų žemyn *@
+            <button
+                name="add"
+                value="1"
+                formnovalidate
+                formaction="@Url.Action()#listEnd"
+                class="btn btn-info"
+            ><i class="fa-solid fa-plus"></i> Pridėti dainą</button>
+        </div>
+
+        @* Dainų sąrašo lentelė *@
+        <table>
+            <thead>
+                <tr>
+                    <th>Daina</th>
+                    <th>Eilės Nr.</th>
+                    <th>Pridėjimo data</th>
+                    <th style="width: 1px;"></th> @* Siaurutis stulpelis trynimo mygtukui *@
+                </tr>
+            </thead>
+            <tbody>
+                @* Einame per kiekvieną dainą sąraše su indeksu i *@
+                @* Indeksas reikalingas, kad MVC žinotų, kuris masyvo elementas kuriam laukui priklauso *@
+                @for( var i = 0; i < Model.Dainos.Count; i++ ) {
+                <tr>
+                    @* Dainos pasirinkimas iš dropdown sąrašo *@
+                    <td class="form-group">
+                        @* Paslėptas unikalus eilutės ID - reikalingas trynimui identifikuoti *@
+                        @Html.HiddenFor(m => m.Dainos[i].InListId)
+                        @Html.DropDownListFor(m => m.Dainos[i].FkDaina, Model.Lists.Dainos, (string)ViewData["none-chosen"])
+                        @Html.ValidationMessageFor(m => m.Dainos[i].FkDaina, "")
+                    </td>
+
+                    @* Eilės numerio laukas *@
+                    <td class="form-group">
+                        @Html.EditorFor(m => m.Dainos[i].EilesNr)
+                        @Html.ValidationMessageFor(m => m.Dainos[i].EilesNr, "")
+                    </td>
+
+                    @* Pridėjimo data - readonly, nes nustatoma automatiškai pridėjimo metu *@
+                    <td class="form-group">
+                        @* HiddenFor saugo tikrąją reikšmę formos siuntimui (readonly laukas nesiųstų duomenų) *@
+                        @Html.HiddenFor(m => m.Dainos[i].Pridejimo_data)
+                        @Html.TextBoxFor(m => m.Dainos[i].Pridejimo_data, "{0:yyyy-MM-dd}", new { @class = "date-picker", @readonly = "readonly" })
+                    </td>
+
+                    @* Trynimo mygtukas - siunčia InListId reikšmę, kad serveris žinotų, kurią eilutę trinti *@
+                    <td>
+                        <button
+                            name="remove"
+                            value="@Model.Dainos[i].InListId"
+                            formnovalidate
+                            formaction="@Url.Action()#listEnd"
+                            class="btn btn-danger"
+                        ><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+
+        @* Taškas, į kurį puslapis nuslenka paspaudus "Pridėti" arba "Trinti" (#listEnd) *@
+        <span id="listEnd"></span>
+    </fieldset>
+
+    @* Išsaugojimo mygtukas - dešiniajame kampe *@
+    <div class="container-fluid d-flex d-row justify-content-end">
+        @* name="save" value="1" - serveris pagal tai supranta, kad reikia išsaugoti *@
+        <button name="save" value="1" class="btn btn-success">
+            <i class="fa-solid fa-floppy-disk"></i> Išsaugoti grojaraštį
+        </button>
+    </div>
+}
+</div>
+
+@* ===== APATINĖ JUOSTA ===== *@
+<div class="main-content-footer">
+    <span class="title"></span>
+    <span class="actions">
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-angles-left"></i> Atgal į sarašą
+        </a>
+    </span>
+</div>

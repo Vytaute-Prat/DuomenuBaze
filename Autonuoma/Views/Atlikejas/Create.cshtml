@@ -1,0 +1,106 @@
+@model Org.Ktu.Isk.P175B602.Autonuoma.Models.Atlikejas
+
+@* Puslapio pavadinimas, naudojamas pagrindiniame išdėstyme (layout) *@
+@{ ViewData["title"] = "Atlikėjo sukūrimas"; }
+
+@* Turinio antraštė su grįžimo mygtuku *@
+<div class="main-content-header">
+	<span class="title">@ViewData["title"]</span>
+	<span class="actions">
+		<a 
+			href="@Url.Action("Index")" 
+			class="btn btn-outline-primary btn-sm"
+		>
+			<i class="fa-solid fa-angles-left"></i> Atgal į sąrašą
+		</a>
+	</span>
+</div>
+
+@* Pagrindinis turinio blokas su kūrimo forma *@
+<div class="main-content-ced">
+@* Html.BeginForm generuoja <form> žymą su POST metodu ir entity-ce CSS klase *@
+@using( Html.BeginForm(FormMethod.Post, new { @class="entity-ce" }) )
+{
+	@* Apsaugos žetonas nuo CSRF atakų – būtinas kiekvienoje POST formoje *@
+	@Html.AntiForgeryToken()
+
+	@* Rodo visų laukų validacijos klaidas viename bloke (išskyrus laukų lygio žinutes) *@
+	@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+	<fieldset>
+		@* Atlikėjo ID laukas – paprastai automatiškai generuojamas, rodomas tik informacijai *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.Id)
+			@Html.EditorFor(m => m.Id)
+			@Html.ValidationMessageFor(m => m.Id, "")
+		</div>
+
+		@* Tikrojo vardo ir pavardės įvesties laukas *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.vardasPavarde)
+			@Html.EditorFor(m => m.vardasPavarde)
+			@Html.ValidationMessageFor(m => m.vardasPavarde, "")
+		</div>
+
+		@* Sceninio vardo (pseudonimo) įvesties laukas *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.SceninisVardas)
+			@Html.EditorFor(m => m.SceninisVardas)
+			@Html.ValidationMessageFor(m => m.SceninisVardas, "")
+		</div>
+
+		@* Biografijos (aprašymo) įvesties laukas *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.Bio)
+			@Html.EditorFor(m => m.Bio)
+			@Html.ValidationMessageFor(m => m.Bio, "")
+		</div>
+
+		@* Atliekamo muzikos žanro įvesties laukas *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.Atliekamaszanras)
+			@Html.EditorFor(m => m.Atliekamaszanras)
+			@Html.ValidationMessageFor(m => m.Atliekamaszanras, "")
+		</div>
+
+		@* Profilio nuotraukos URL arba failo kelio įvesties laukas *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.ProfilioNuotrauka)
+			@Html.EditorFor(m => m.ProfilioNuotrauka)
+			@Html.ValidationMessageFor(m => m.ProfilioNuotrauka, "")
+		</div>
+
+		@* Sekėjų skaičiaus įvesties laukas *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.SekejuSkaicius)
+			@Html.EditorFor(m => m.SekejuSkaicius)
+			@Html.ValidationMessageFor(m => m.SekejuSkaicius, "")
+		</div>
+
+		@* Šalies įvesties laukas *@
+		<div class="form-group">
+			@Html.LabelFor(m => m.Salis)
+			@Html.EditorFor(m => m.Salis)
+			@Html.ValidationMessageFor(m => m.Salis, "")
+		</div>
+	</fieldset>
+
+	@* Išsaugojimo mygtukas – value="1" leidžia kontroleryje patikrinti, ar forma buvo pateikta *@
+	<div class="container-fluid d-flex d-row justify-content-end">
+		<button name="save" value="1" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> Išsaugoti</button>
+	</div>
+}
+</div>
+
+@* Apatinė turinio juosta su grįžimo mygtuku *@
+<div class="main-content-footer">
+	<span class="title"></span>
+	<span class="actions">
+		<a 
+			href="@Url.Action("Index")" 
+			class="btn btn-outline-primary btn-sm"
+		>
+			<i class="fa-solid fa-angles-left"></i> Atgal į sąrašą
+		</a>
+	</span>
+</div>

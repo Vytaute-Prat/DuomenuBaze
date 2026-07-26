@@ -1,0 +1,160 @@
+﻿@model Org.Ktu.Isk.P175B602.Autonuoma.Models.PrenumeratosReport.Report
+
+@* Puslapio nustatymai *@
+@{ ViewData["title"] = "Prenumeratų ataskaita"; }
+
+<div class="main-content-header"><span class="title">@ViewData["title"]</span></div>
+
+<div class="main-content-rep">
+@* Naudojame GET metodą, kad filtrai būtų išsaugomi URL adresu *@
+@using( Html.BeginForm(FormMethod.Get, new { @class="rep" }) )
+{
+	<p><strong>Parengta:</strong> @DateTime.Now.ToString("yyyy-MM-dd HH:mm")</p>
+
+	@* Filtravimo sekcija *@
+	<div class="filter">
+		<div class="fields">
+			<div class="field">
+				<label>Nuo:</label>
+				@Html.TextBoxFor(m => m.DateFrom, "{0:yyyy-MM-dd}", new { @class = "date-picker" })
+			</div>
+			<div class="field">
+				<label>Iki:</label>
+				@Html.TextBoxFor(m => m.DateTo, "{0:yyyy-MM-dd}", new { @class = "date-picker" })
+			</div>
+			<div class="field">
+				<label>Būsena:</label>
+				@Html.DropDownListFor(m => m.BusenaFilter, Model.Busenos, "Visos", new { @class = "form-control" })
+			</div>
+		</div>
+
+		@* Planų parinkimas su Checkbox sąrašu *@
+		<div class="fields" style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;">
+			<div class="field" style="width: 100%;">
+				<label><strong>Pasirinkite planus:</strong></label>
+				<div class="d-flex flex-wrap" style="gap: 20px; background: #fdfdfd; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+					
+					@* Masinio žymėjimo pasirinkimas *@
+					<div class="form-check" style="border-right: 2px solid #eee; padding-right: 20px; margin-right: 10px;">
+						<input class="form-check-input" type="checkbox" id="checkAll" />
+						<label class="form-check-label" for="checkAll"><b style="color: #0056b3;">Visi planai</b></label>
+					</div>
+
+					@* Dinaminis planų sąrašas iš modelio *@
+					@foreach (var item in Model.Planai)
+					{
+						<div class="form-check">
+							@* Išlaikome varnelės būseną po puslapio perkrovimo *@
+							<input class="form-check-input plan-checkbox" type="checkbox" name="SelectedPlans" value="@item.Value" 
+								   @(Model.SelectedPlans != null && Model.SelectedPlans.Contains(item.Value) ? "checked" : "") />
+							<label class="form-check-label">@item.Text</label>
+						</div>
+					}
+				</div>
+			</div>
+		</div>
+
+		<div class="buttons" style="margin-top: 10px;">
+			<button class="btn btn-success"><i class="fa-solid fa-filter"></i> Atrinkti</button>
+		</div>
+	</div>
+
+	@* Ataskaitos rezultatų lentelė *@
+	<table class="report">
+		<tbody>
+			@* Pradinės būsenos arba tuščių rezultatų patikra *@
+			@if (!Model.Prenumeratos.Any())
+			{
+				<tr><td colspan="5" align="center" class="no-data-msg">Pasirinkite filtrus arba sutarčių nerasta</td></tr>
+			}
+			else 
+			{
+				@* Pagrindinis duomenų ciklas su grupavimo logika *@
+				@for( int i = 0; i < Model.Prenumeratos.Count; i++ )
+				{
+					@* I lygio grupavimas: PLANAS *@
+					if( i == 0 || Model.Prenumeratos[i].Planas != Model.Prenumeratos[i-1].Planas )
+					{
+						<tr class="group-header"><td colspan="5" align="center" style="background-color: #f2f2f2; padding: 10px;"><b>PLANAS: @Model.Prenumeratos[i].Planas</b></td></tr>
+					}
+
+					@* II lygio grupavimas: VARTOTOJAS *@
+					if( i == 0 || Model.Prenumeratos[i].Vartotojas != Model.Prenumeratos[i-1].Vartotojas || Model.Prenumeratos[i].Planas != Model.Prenumeratos[i-1].Planas )
+					{
+						<tr style="background-color: #d1e7ff;"><td colspan="5"><b>@Model.Prenumeratos[i].Vartotojas</b></td></tr>
+						<tr style="font-weight: bold; font-size: 0.9em; background-color: #fafafa;">
+							<td>Sutartis</td><td>Data</td><td>Mokėjimas</td><td>Kaina</td><td>Būsena</td>
+						</tr>
+					}
+
+					@* Detalios sutarties eilutės išvedimas *@
+					<tr>
+						<td>#@Model.Prenumeratos[i].Id</td>
+						 <td>@Model.Prenumeratos[i].Data.ToString("yyyy-MM-dd") (@Model.Prenumeratos[i].Metai m.)</td>
+						<td>@Model.Prenumeratos[i].MokejimoBudas</td>
+						<td>@Model.Prenumeratos[i].Kaina.ToString("0.00") €</td>
+						<td>@Model.Prenumeratos[i].Busena</td>
+					</tr>
+
+					@* Vartotojo lygio tarpinė suma (pogrupio agregatas) *@
+					if( i == Model.Prenumeratos.Count-1 || Model.Prenumeratos[i].Vartotojas != Model.Prenumeratos[i + 1].Vartotojas || Model.Prenumeratos[i].Planas != Model.Prenumeratos[i + 1].Planas )
+					{
+						<tr>
+							<td colspan="3" align="right"><i>Vartotojo suma:</i></td>
+							<td style="border-top: 1px solid #333;"><b>@Model.Prenumeratos[i].SumaVartotojo.ToString("0.00") €</b></td>
+							<td></td>
+						</tr>
+					}
+
+					@* Plano lygio suvestinė (grupės agregatai) *@
+					if( i == Model.Prenumeratos.Count-1 || Model.Prenumeratos[i].Planas != Model.Prenumeratos[i + 1].Planas )
+					{
+						<tr style="background-color: #f8f9fa; border-bottom: 2px solid #333;">
+							<td colspan="2" align="right"><b>Grupės kiekis: @Model.Prenumeratos[i].KiekisGrupeje</b></td>
+							<td align="right"><b>Vidurkis: @Model.Prenumeratos[i].VidurkisGrupeje.ToString("0.00") €</b></td>
+							<td colspan="2"><b>Plano suma: @Model.Prenumeratos[i].SumaGrupeje.ToString("0.00") €</b></td>
+						</tr>
+						@* Vizualinis skyriklis tarp planų blokų *@
+						<tr><td colspan="5" style="height: 20px; border: none;"></td></tr>
+					}
+				}
+
+				@* Galutinė visos ataskaitos suvestinė (Grand Total) *@
+				<tr class="grand-total-header"><td colspan="5" align="center" style="background-color: #343a40; color: white;"><b>Bendra ataskaitos suvestinė</b></td></tr>
+				<tr style="background-color: #eee;">
+					<td colspan="2" align="right"><b>Sutarčių viso: @Model.VisoSutartys</b></td>
+					<td align="right"><b>Brangiausia: @Model.MaksimaliKaina.ToString("0.00") €</b></td>
+					<td colspan="2"><b>Bendra suma: @Model.BendraSuma.ToString("0.00") €</b></td>
+				</tr>
+			}
+		</tbody>
+	</table>
+}
+</div>
+
+@* Kliento pusės skriptai formos valdymui *@
+@section Scripts {
+	<script>
+		$(document).ready(function () {
+			// "Visi planai" žymėjimo logika
+			$('#checkAll').click(function () {
+				$('.plan-checkbox').prop('checked', this.checked);
+			});
+
+			// Individualių varnelių sinchronizacija su "Visi planai" pasirinkimu
+			$('.plan-checkbox').click(function () {
+				if (!this.checked) {
+					$('#checkAll').prop('checked', false);
+				}
+				if ($('.plan-checkbox:checked').length == $('.plan-checkbox').length) {
+					$('#checkAll').prop('checked', true);
+				}
+			});
+
+			// Pradinės "Visi planai" būsenos nustatymas užkrovus puslapį
+			if ($('.plan-checkbox:checked').length == $('.plan-checkbox').length && $('.plan-checkbox').length > 0) {
+				$('#checkAll').prop('checked', true);
+			}
+		});
+	</script>
+}

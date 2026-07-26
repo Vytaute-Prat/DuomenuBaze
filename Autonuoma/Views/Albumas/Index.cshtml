@@ -1,0 +1,54 @@
+@model IEnumerable<Org.Ktu.Isk.P175B602.Autonuoma.Models.Albumas>
+
+@* Puslapio pavadinimas, naudojamas pagrindiniame išdėstyme (layout) *@
+@{ ViewData["title"] = "Albumai"; }
+
+@* Turinio antraštė su mygtuku naujo albumo kūrimui *@
+<div class="main-content-header">
+	<span class="title">@ViewData["title"]</span>
+	<span class="actions">
+		<a href="@Url.Action("Create")" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Sukurti naują</a>
+	</span>
+</div>
+
+@* Albumų sąrašo lentelė *@
+<div class="main-content-lst">
+	<table class="entity-list">
+		<thead>
+			<tr>
+				@* Stulpelių antraštės gaunamos iš modelio Display atributų *@
+				<th>@Html.DisplayNameFor(model => model.Id)</th>
+				<th>@Html.DisplayNameFor(model => model.Pavadinimas)</th>
+				<th>@Html.DisplayNameFor(model => model.IšleidimoData)</th>
+				<th>@Html.DisplayNameFor(model => model.Trukme)</th>
+				<th>@Html.DisplayNameFor(model => model.DainuSkaicius)</th>
+				<th>@Html.DisplayNameFor(model => model.Nuotrauka)</th>
+				@* Rodomas atlikėjo vardas, o ne ID – draugiškiau vartotojui *@
+				<th>@Html.DisplayNameFor(model => model.AtlikejasId)</th>
+				@* Tuščias stulpelis veiksmų mygtukams *@
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@* Iteruojama per kiekvieną albumą ir rodoma kaip lentelės eilutė *@
+			@foreach (var item in Model) {
+			<tr>
+				<td>@Html.DisplayFor(model => item.Id)</td>
+				<td>@Html.DisplayFor(model => item.Pavadinimas)</td>
+				<td>@Html.DisplayFor(model => item.IšleidimoData)</td>
+				<td>@Html.DisplayFor(model => item.Trukme)</td>
+				<td>@Html.DisplayFor(model => item.DainuSkaicius)</td>
+				<td>@Html.DisplayFor(model => item.Nuotrauka)</td>
+				@* AtlikejasVardas užpildomas repozitorijoje per JOIN – rodomas vardas vietoj ID *@
+				<td>@Html.DisplayFor(model => item.AtlikejasVardas)</td>
+
+				@* Veiksmų mygtukai – nukreipia į redagavimo arba šalinimo puslapį su albumo ID *@
+				<td>
+					<a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-primary"><i class="fa-solid fa-pen-to-square"></i> Redaguoti</a>
+					<a href="@Url.Action("Delete", new { id = item.Id })" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Šalinti</a>
+				</td>
+			</tr>
+			}
+		</tbody>
+	</table>
+</div>

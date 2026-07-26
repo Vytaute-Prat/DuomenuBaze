@@ -1,0 +1,84 @@
+@model Org.Ktu.Isk.P175B602.Autonuoma.Models.Vartotojas
+
+@{ ViewData["title"] = "Vartotojo šalinimas"; }
+
+<div class="main-content-header">
+    <span class="title">@ViewData["title"]</span>
+    <span class="actions">
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-angles-left"></i> Atgal į sarašą
+        </a>
+    </span>
+</div>
+
+<div class="main-content-ced">
+@using( Html.BeginForm(FormMethod.Post, new { @class="entity-d" }) )
+{
+    @Html.AntiForgeryToken()
+
+    <fieldset>
+        <legend class="confirm-msg">Ar tikrai norite šalinti šį vartotoją?</legend>
+
+        @* Vartotojo duomenys rodomi tik skaitymui (dl/dt/dd = pavadinimas + reikšmė) *@
+        <dl>
+            <dt>@Html.DisplayNameFor(m => m.Id)</dt>
+            <dd>@Html.DisplayFor(m => m.Id)</dd>
+
+            <dt>@Html.DisplayNameFor(m => m.vardasPavarde)</dt>
+            <dd>@Html.DisplayFor(m => m.vardasPavarde)</dd>
+
+            <dt>@Html.DisplayNameFor(m => m.Slapyvardis)</dt>
+            <dd>@Html.DisplayFor(m => m.Slapyvardis)</dd>
+
+            <dt>@Html.DisplayNameFor(m => m.GimimoData)</dt>
+            <dd>@Html.DisplayFor(m => m.GimimoData)</dd>
+
+            <dt>@Html.DisplayNameFor(m => m.Telefonas)</dt>
+            <dd>@Html.DisplayFor(m => m.Telefonas)</dd>
+
+            <dt>@Html.DisplayNameFor(m => m.Epastas)</dt>
+            <dd>@Html.DisplayFor(m => m.Epastas)</dd>
+
+            <dt>@Html.DisplayNameFor(m => m.Salis)</dt>
+            <dd>@Html.DisplayFor(m => m.Salis)</dd>
+
+            <dt>@Html.DisplayNameFor(m => m.Slaptazodis)</dt>
+            <dd>@Html.DisplayFor(m => m.Slaptazodis)</dd>
+
+            <dt>@Html.DisplayNameFor(m => m.PaskyrosBusena)</dt>
+            <dd>@Html.DisplayFor(m => m.PaskyrosBusena)</dd>
+
+            <dt>@Html.DisplayNameFor(m => m.SukurimoData)</dt>
+            <dd>@Html.DisplayFor(m => m.SukurimoData)</dd>
+        </dl>
+
+        @* Jei trynimas uždraustas - klaidos pranešimas, kitaip - trynimo mygtukas *@
+        @if( ViewData["deletionNotPermitted"] != null )
+        {
+            <div class="fail-msg">
+                <i class="fa-solid fa-circle-exclamation"></i> Šio vartotojo pašalinti negalima, nes 
+                jis turi ryšių į priklausomas esybes.
+            </div>
+        }
+        else
+        {
+            <div class="buttons">
+                <button
+                    formaction="@Url.Action("DeleteConfirm", new {id = Model.Id})"
+                    class="btn btn-danger"
+                    style="white-space: nowrap;"
+                ><i class="fa-solid fa-trash"></i> Šalinti</button>
+            </div>
+        }
+    </fieldset>
+}
+</div>
+
+<div class="main-content-footer">
+    <span class="title"></span>
+    <span class="actions">
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-angles-left"></i> Atgal į sarašą
+        </a>
+    </span>
+</div>
